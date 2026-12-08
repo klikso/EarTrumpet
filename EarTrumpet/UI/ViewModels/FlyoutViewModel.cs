@@ -19,7 +19,11 @@ namespace EarTrumpet.UI.ViewModels
         public ModalDialogViewModel Dialog { get; }
         public bool IsExpanded { get; private set; }
         public bool IsExpandingOrCollapsing { get; private set; }
-        public bool CanExpand => _mainViewModel.AllDevices.Count > 1;
+        public bool CanExpand => _mainViewModel.AllDevices.Count(IsShown) > 1;
+
+        // Fork addition: a device is shown unless the user hid it; the default device is always shown.
+        private bool IsShown(DeviceViewModel device) =>
+            device.Id == _mainViewModel.Default?.Id || !_settings.IsDeviceHidden(device.Id);
         public string DeviceNameText => Devices.Count > 0 ? Devices[0].DisplayName : null;
         public FlyoutViewState State { get; private set; }
         public ObservableCollection<DeviceViewModel> Devices { get; private set; }
@@ -46,6 +50,7 @@ namespace EarTrumpet.UI.ViewModels
             _mainViewModel = mainViewModel;
             _mainViewModel.DefaultChanged += OnDefaultPlaybackDeviceChanged;
             _mainViewModel.AllDevices.CollectionChanged += AllDevices_CollectionChanged;
+            _settings.HiddenDevicesChanged += SyncShownDevices;
             AllDevices_CollectionChanged(null, new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Reset));
 
             // This timer is used to enable clicking on the tray icon while the flyout is open, and not causing a
@@ -78,7 +83,7 @@ namespace EarTrumpet.UI.ViewModels
 
         private void AddDevice(DeviceViewModel device)
         {
-            if (IsExpanded || Devices.Count == 0)
+            if ((IsExpanded && IsShown(device)) || Devices.Count == 0)
             {
                 device.Apps.CollectionChanged += Apps_CollectionChanged;
                 Devices.Insert(0, device);
@@ -158,6 +163,12 @@ namespace EarTrumpet.UI.ViewModels
             // No longer any devices.
             if (e == null) return;
 
+            if (IsExpanded)
+            {
+                SyncShownDevices();
+                return;
+            }
+
             var foundDevice = Devices.FirstOrDefault(d => d.Id == e.Id);
             if (foundDevice != null)
             {
@@ -180,6 +191,42 @@ namespace EarTrumpet.UI.ViewModels
             RaiseDevicesChanged();
         }
 
+        // Fork addition: bring the expanded device list in line with the "hidden devices" setting.
+        private void SyncShownDevices()
+        {
+            if (!IsExpanded)
+            {
+                return;
+            }
+
+            for (int i = Devices.Count - 1; i >= 0; i--)
+            {
+                if (!IsShown(Devices[i]) || !_mainViewModel.AllDevices.Contains(Devices[i]))
+                {
+                    RemoveDevice(Devices[i].Id);
+                }
+            }
+
+            foreach (var device in _mainViewModel.AllDevices)
+            {
+                if (IsShown(device) && !Devices.Contains(device))
+                {
+                    device.Apps.CollectionChanged += Apps_CollectionChanged;
+                    Devices.Insert(0, device);
+                }
+            }
+
+            var defaultDevice = Devices.FirstOrDefault(d => d.Id == _mainViewModel.Default?.Id);
+            if (defaultDevice != null)
+            {
+                // Default device sits at the bottom, next to the taskbar.
+                Devices.Move(Devices.IndexOf(defaultDevice), Devices.Count - 1);
+            }
+
+            UpdateTextVisibility();
+            RaiseDevicesChanged();
+        }
+
         private void UpdateTextVisibility()
         {
             // Show display name on only the "top" device, which handles Expanded and Collapsed.
@@ -198,7 +245,7 @@ namespace EarTrumpet.UI.ViewModels
                 // Add any that aren't existing.
                 foreach (var device in _mainViewModel.AllDevices)
                 {
-                    if (!Devices.Contains(device))
+                    if (!Devices.Contains(device) && IsShown(device))
                     {
                         device.Apps.CollectionChanged += Apps_CollectionChanged;
                         Devices.Insert(0, device);

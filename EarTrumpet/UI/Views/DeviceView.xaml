@@ -6,6 +6,7 @@
              xmlns:local="clr-namespace:EarTrumpet"
              xmlns:resx="clr-namespace:EarTrumpet.Properties"
              xmlns:views="clr-namespace:EarTrumpet.UI.Views"
+             xmlns:helpers="clr-namespace:EarTrumpet.UI.Helpers"
              IsTabStop="False">
     <Grid Name="GridRoot">
         <Grid.RowDefinitions>
@@ -16,7 +17,7 @@
         <ListViewItem Name="DeviceListItem"
                       AutomationProperties.Name="{Binding Device.AccessibleName}"
                       Tag="{x:Static views:DeviceView.DeviceListItemKey}">
-            <Border Theme:Brush.Background=":=Transparent, Flyout:FlyoutBackground, Flyout:HighContrast=Window" Theme:Brush.BorderBrush="Theme=Transparent, HighContrast=Text">
+            <Border BorderThickness="0,1,0,0" Theme:Brush.Background=":=Transparent, Flyout:FlyoutBackground, Flyout:HighContrast=Window" Theme:Brush.BorderBrush="Light=#14000000, Dark=#14FFFFFF, HighContrast=Text">
                 <Border.Style>
                     <Style TargetType="Border">
                         <Style.Triggers>
@@ -26,7 +27,7 @@
                         </Style.Triggers>
                     </Style>
                 </Border.Style>
-                <Grid Theme:Brush.Background=":=Transparent, Flyout:Theme=SystemAccent/0.3/0.5, :HighContrast=Transparent, Flyout:HighContrast=Transparent">
+                <Grid Theme:Brush.Background="Transparent">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
@@ -143,7 +144,22 @@
             <ListView Name="AppList"
                       Margin="{StaticResource VolumeAppListMargin}"
                       AutomationProperties.Name="{x:Static resx:Resources.AppsListAccessibleText}"
-                      ItemsSource="{Binding Device.Apps, Mode=OneWay}" />
+                      ItemsSource="{Binding Device.Apps, Mode=OneWay}">
+                <!--  Fork addition: hide System Sounds rows when the setting is on.  -->
+                <ListView.ItemContainerStyle>
+                    <Style BasedOn="{StaticResource {x:Type ListViewItem}}" TargetType="ListViewItem">
+                        <Style.Triggers>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsSystemSounds}" Value="True" />
+                                    <Condition Binding="{Binding Path=(helpers:FlyoutPrefs.HideSystemSounds)}" Value="True" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </MultiDataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ListView.ItemContainerStyle>
+            </ListView>
         </Border>
     </Grid>
 </UserControl>

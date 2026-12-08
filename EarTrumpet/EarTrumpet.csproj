@@ -68,6 +68,8 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath Condition="Exists('$(MSBuildProgramFiles32)\Windows Kits\10\UnionMetadata\Windows.winmd')">$(MSBuildProgramFiles32)\Windows Kits\10\UnionMetadata\Windows.winmd</HintPath>
       <HintPath Condition="Exists('$(MSBuildProgramFiles32)\Windows Kits\10\UnionMetadata\10.0.16299.0\Windows.winmd')">$(MSBuildProgramFiles32)\Windows Kits\10\UnionMetadata\10.0.16299.0\Windows.winmd</HintPath>
+      <HintPath Condition="Exists('$(MSBuildProgramFiles32)\Windows Kits\10\UnionMetadata\10.0.22621.0\Windows.winmd')">$(MSBuildProgramFiles32)\Windows Kits\10\UnionMetadata\10.0.22621.0\Windows.winmd</HintPath>
+      <HintPath Condition="Exists('$(MSBuildProgramFiles32)\Windows Kits\10\UnionMetadata\10.0.26100.0\Windows.winmd')">$(MSBuildProgramFiles32)\Windows Kits\10\UnionMetadata\10.0.26100.0\Windows.winmd</HintPath>
     </Reference>
     <Reference Include="WindowsBase" />
     <Reference Include="PresentationCore" />
@@ -82,6 +84,8 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="Addons\EarTrumpet.Actions\EarTrumpetActionsAddon.cs" />
+    <Compile Include="UI\Helpers\FlyoutPrefs.cs" />
+    <Compile Include="UI\ViewModels\EarTrumpetDevicesSettingsPageViewModel.cs" />
     <Compile Include="Addons\EarTrumpet.Actions\Controls\LinkedTextBlock.cs" />
     <Compile Include="Addons\EarTrumpet.Actions\Controls\MenuButton.cs" />
     <Compile Include="Addons\EarTrumpet.Actions\DataModel\Enum\AudioAppEventKind.cs" />

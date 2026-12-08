@@ -1,3 +1,24 @@
+﻿# EarTrumpet (klikso fork)
+
+This is a fork of [EarTrumpet](https://github.com/File-New-Project/EarTrumpet). It keeps everything EarTrumpet does and adds:
+
+- **Choose your devices**: Settings > General > Devices and apps lets you untick the playback devices you never use, such as monitor speakers, Steam Streaming and Oculus. Your default device is always shown.
+- **App names**: each app's name sits above its volume slider. This can be turned off.
+- **No System Sounds clutter**: the System Sounds slider is hidden by default. This can be turned off.
+- **Windows 11 look**: neutral acrylic background with no accent-colour bands, round Fluent slider thumbs on thin rounded tracks, smaller type and Segoe UI Variable.
+
+## Build
+
+You need Visual Studio 2022 with .NET desktop development, the .NET Framework 4.8 targeting pack and a Windows 10/11 SDK. From Git Bash:
+
+```sh
+sh build.sh
+```
+
+This builds `Build/Release/EarTrumpet.exe`. Quit any other copy of EarTrumpet first, because only one can run at a time. For testing, `EarTrumpet.exe --open-settings` opens Settings straight away.
+
+---
+
 # EarTrumpet
 
 [![GitHub issues](https://img.shields.io/github/issues/File-New-Project/EarTrumpet?style=flat-square)](https://github.com/File-New-Project/EarTrumpet/issues) [![GitHub forks](https://img.shields.io/github/forks/File-New-Project/EarTrumpet?style=flat-square)](https://github.com/File-New-Project/EarTrumpet/network) [![GitHub stars](https://img.shields.io/github/stars/File-New-Project/EarTrumpet?style=flat-square)](https://github.com/File-New-Project/EarTrumpet/stargazers) [![Nuget package](https://img.shields.io/chocolatey/v/eartrumpet?style=flat-square)](https://chocolatey.org/packages/eartrumpet)

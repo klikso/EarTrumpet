@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:Theme="clr-namespace:EarTrumpet.UI.Themes"
              xmlns:ctl="clr-namespace:EarTrumpet.UI.Controls"
+             xmlns:helpers="clr-namespace:EarTrumpet.UI.Helpers"
              Height="{DynamicResource Mutable_AppItemCellHeight}"
              IsTabStop="False">
     <Grid Name="GridRoot" Background="Transparent">
@@ -80,6 +81,26 @@
                 </Button.Content>
             </Button>
         </Grid>
+        <!--  Fork addition: app name above the slider.  -->
+        <TextBlock Grid.Column="1"
+                   Margin="0,3,0,0"
+                   VerticalAlignment="Top"
+                   Theme:Brush.Foreground="Text"
+                   FontSize="11"
+                   Opacity="0.75"
+                   IsHitTestVisible="False"
+                   Text="{Binding DisplayName}"
+                   TextTrimming="CharacterEllipsis">
+            <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Path=(helpers:FlyoutPrefs.ShowAppNames)}" Value="False">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBlock.Style>
+        </TextBlock>
         <ctl:VolumeSlider Grid.Column="1"
                           PeakValue1="{Binding PeakValue1}"
                           PeakValue2="{Binding PeakValue2}"
@@ -87,6 +108,9 @@
             <ctl:VolumeSlider.Style>
                 <Style BasedOn="{StaticResource {x:Type Slider}}" TargetType="Slider">
                     <Style.Triggers>
+                        <DataTrigger Binding="{Binding Path=(helpers:FlyoutPrefs.ShowAppNames)}" Value="True">
+                            <Setter Property="Margin" Value="0,12,0,0" />
+                        </DataTrigger>
                         <DataTrigger Binding="{Binding IsMuted}" Value="True">
                             <Setter Property="Opacity" Value="{StaticResource MutedOpacity}" />
                         </DataTrigger>

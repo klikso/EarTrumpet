@@ -161,6 +161,31 @@
                 </Grid>
             </StackPanel>
         </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:EarTrumpetDevicesSettingsPageViewModel}">
+            <StackPanel Orientation="Vertical">
+                <TextBlock Margin="0,0,0,6"
+                           Style="{StaticResource BodyText}"
+                           Text="Show these devices in the volume flyout:" />
+                <ItemsControl IsTabStop="False" ItemsSource="{Binding Devices}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <CheckBox HorizontalAlignment="Left"
+                                      Content="{Binding Name}"
+                                      IsChecked="{Binding IsShown, Mode=TwoWay}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Margin="0,4,0,16"
+                           Style="{StaticResource BodySubText}"
+                           Text="Your default device is always shown, even if it is unticked." />
+                <CheckBox HorizontalAlignment="Left"
+                          Content="Show app names above app sliders"
+                          IsChecked="{Binding ShowAppNames, Mode=TwoWay}" />
+                <CheckBox HorizontalAlignment="Left"
+                          Content="Hide the System Sounds slider"
+                          IsChecked="{Binding HideSystemSounds, Mode=TwoWay}" />
+            </StackPanel>
+        </DataTemplate>
         <DataTemplate DataType="{x:Type vm:EarTrumpetMouseSettingsPageViewModel}">
             <StackPanel Orientation="Vertical">
                 <CheckBox HorizontalAlignment="Left"

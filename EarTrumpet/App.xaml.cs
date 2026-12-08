@@ -1,4 +1,4 @@
-using EarTrumpet.DataModel.WindowsAudio;
+﻿using EarTrumpet.DataModel.WindowsAudio;
 using EarTrumpet.Diagnosis;
 using EarTrumpet.Extensibility;
 using EarTrumpet.Extensibility.Hosting;
@@ -53,6 +53,7 @@ namespace EarTrumpet
             PackageName = PackageHelper.GetFamilyName(HasIdentity);
 
             Settings = new AppSettings();
+            EarTrumpet.UI.Helpers.FlyoutPrefs.Refresh(Settings);
             _errorReporter = new ErrorReporter(Settings);
 
             if (SingleInstanceAppMutex.TakeExclusivity())
@@ -119,6 +120,17 @@ namespace EarTrumpet
             _trayIcon.IsVisible = true;
 
             DisplayFirstRunExperience();
+
+            // Fork addition: test switches, so the flyout or settings can be opened without the tray icon.
+            var cmdArgs = Environment.GetCommandLineArgs();
+            if (cmdArgs.Contains("--open-flyout"))
+            {
+                Dispatcher.BeginInvoke((Action)(() => _flyoutViewModel.OpenFlyout(InputType.Command)), System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+            }
+            if (cmdArgs.Contains("--open-settings"))
+            {
+                Dispatcher.BeginInvoke((Action)(() => _settingsWindow.OpenOrBringToFront()), System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+            }
         }
 
         private void trayIconScrolled(object _, int wheelDelta)
@@ -244,6 +256,7 @@ namespace EarTrumpet
                 null,
                 new SettingsPageViewModel[]
                     {
+                        new EarTrumpetDevicesSettingsPageViewModel(Settings, CollectionViewModel),
                         new EarTrumpetShortcutsPageViewModel(Settings),
                         new EarTrumpetMouseSettingsPageViewModel(Settings),
                         new EarTrumpetCommunitySettingsPageViewModel(Settings),

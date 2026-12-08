@@ -160,6 +160,51 @@ namespace EarTrumpet
             set => _settings.Set("IsTelemetryEnabled", value);
         }
 
+        // Fork addition: playback devices the user has chosen not to show in the flyout.
+        // The default device is always shown, even if it is in this list.
+        public string[] HiddenDeviceIds
+        {
+            get => _settings.Get("HiddenDeviceIds", new string[0]) ?? new string[0];
+            set
+            {
+                _settings.Set("HiddenDeviceIds", value ?? new string[0]);
+                HiddenDevicesChanged?.Invoke();
+            }
+        }
+
+        public event Action HiddenDevicesChanged;
+
+        public bool IsDeviceHidden(string id) => HiddenDeviceIds.Contains(id, StringComparer.OrdinalIgnoreCase);
+
+        public void SetDeviceHidden(string id, bool hidden)
+        {
+            var ids = HiddenDeviceIds.Where(i => !string.Equals(i, id, StringComparison.OrdinalIgnoreCase)).ToList();
+            if (hidden) ids.Add(id);
+            HiddenDeviceIds = ids.ToArray();
+        }
+
+        // Fork addition: hide the "System Sounds" slider under each device.
+        public bool HideSystemSounds
+        {
+            get => _settings.Get("HideSystemSounds", true);
+            set
+            {
+                _settings.Set("HideSystemSounds", value);
+                UI.Helpers.FlyoutPrefs.Refresh(this);
+            }
+        }
+
+        // Fork addition: show the app name above each app slider.
+        public bool ShowAppNames
+        {
+            get => _settings.Get("ShowAppNames", true);
+            set
+            {
+                _settings.Set("ShowAppNames", value);
+                UI.Helpers.FlyoutPrefs.Refresh(this);
+            }
+        }
+
         public bool UseLogarithmicVolume
         {
             get => _settings.Get("UseLogarithmicVolume", false);

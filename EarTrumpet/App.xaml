@@ -28,22 +28,19 @@
                     <Theme:Ref Key="AcrylicBackgroundFallback" Value="Light=LightAcrylicWindowBackdropFallback, Dark=#FF1F1F1F" />
                     <Theme:Ref Key="PopupBackground">
                         <Theme:Ref.Rules>
-                            <Theme:Rule On="UseAccentColor" Value=":=Background, Flyout:=SystemAccentDark1" />
                             <Theme:Rule Value="Background" />
                         </Theme:Ref.Rules>
                     </Theme:Ref>
                     <Theme:Ref Key="FlyoutThemeTrackRightBackground">
                         <Theme:Ref.Rules>
-                            <Theme:Rule On="UseAccentColor" Value="ControlLightBackgroundRest/0.5" />
-                            <Theme:Rule On="LightTheme" Value="#39000000" />
-                            <Theme:Rule Value="#39FFFFFF" />
+                            <Theme:Rule On="LightTheme" Value="#72000000" />
+                            <Theme:Rule Value="#8BFFFFFF" />
                         </Theme:Ref.Rules>
                     </Theme:Ref>
                     <Theme:Ref Key="AcrylicColor_Flyout">
                         <Theme:Ref.Rules>
-                            <Theme:Rule On="UseAccentColor" Value="SystemAccentDark1/0.8" />
-                            <Theme:Rule On="LightTheme" Value="LightChromeMedium/0.8" />
-                            <Theme:Rule Value="ApplicationBackgroundDarkTheme/0.7" />
+                            <Theme:Rule On="LightTheme" Value="#FFF3F3F3/0.85" />
+                            <Theme:Rule Value="#FF202020/0.8" />
                         </Theme:Ref.Rules>
                     </Theme:Ref>
                     <Theme:Ref Key="AcrylicColor_Settings" Value="Light=LightChromeWhite/0.6, Dark=ApplicationBackgroundDarkTheme/0.7" />
@@ -72,17 +69,6 @@
                     <Theme:Ref Key="FlyoutBackground">
                         <Theme:Ref.Rules>
                             <Theme:Rule On="HighContrast" Value="Window" />
-                            <Theme:Rule On="UseAccentColor">
-                                <Theme:Rule.Rules>
-                                    <Theme:Rule On="Transparency">
-                                        <Theme:Rule.Rules>
-                                            <Theme:Rule On="AccentPolicySupportsTintColor" Value="#01000000" />
-                                            <Theme:Rule Value="Theme=SystemAccent{Theme}1/0.8" />
-                                        </Theme:Rule.Rules>
-                                    </Theme:Rule>
-                                    <Theme:Rule Value="Theme=SystemAccent{Theme}1" />
-                                </Theme:Rule.Rules>
-                            </Theme:Rule>
                             <Theme:Rule On="Transparency">
                                 <Theme:Rule.Rules>
                                     <Theme:Rule On="AccentPolicySupportsTintColor" Value="#01000000" />
@@ -345,7 +331,9 @@
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type RepeatButton}">
                             <Border Background="Transparent">
-                                <Border Height="2" Background="{TemplateBinding Foreground}" />
+                                <Border Height="4"
+                                        Background="{TemplateBinding Foreground}"
+                                        CornerRadius="2" />
                             </Border>
                         </ControlTemplate>
                     </Setter.Value>
@@ -358,11 +346,25 @@
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type Thumb}">
-                            <Border Name="Thumb"
-                                    Background="{TemplateBinding Foreground}"
-                                    BorderBrush="{TemplateBinding BorderBrush}"
-                                    BorderThickness="0"
-                                    CornerRadius="5" />
+                            <Grid>
+                                <Ellipse Theme:Brush.Fill="Light=#FFFFFFFF, Dark=#FF454545, HighContrast=Window"
+                                         Theme:Brush.Stroke="Light=#0F000000, Dark=#17FFFFFF, HighContrast=WindowText"
+                                         StrokeThickness="1" />
+                                <Ellipse Name="Inner"
+                                         Width="12"
+                                         Height="12"
+                                         Fill="{TemplateBinding Foreground}" />
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Inner" Property="Width" Value="14" />
+                                    <Setter TargetName="Inner" Property="Height" Value="14" />
+                                </Trigger>
+                                <Trigger Property="IsDragging" Value="True">
+                                    <Setter TargetName="Inner" Property="Width" Value="10" />
+                                    <Setter TargetName="Inner" Property="Height" Value="10" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>
@@ -398,11 +400,6 @@
                                             <Thumb.Style>
                                                 <Style BasedOn="{StaticResource SliderThumbStyle}" TargetType="{x:Type Thumb}">
                                                     <Setter Property="Theme:Brush.Foreground" Value=":Theme=Control{Theme}SliderTrackFillRest, Flyout:Theme=SystemAccent, :HighContrast=ControlText, Flyout:HighContrast=ControlText" />
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding Path=IsMouseOver, RelativeSource={RelativeSource TemplatedParent}}" Value="True">
-                                                            <Setter Property="Theme:Brush.Foreground" Value="Theme=Control{Theme}SliderThumbHover, HighContrast=Highlight" />
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
                                                 </Style>
                                             </Thumb.Style>
                                         </Thumb>
@@ -416,13 +413,13 @@
                                 </Track>
 
                                 <Border Name="PeakMeter1"
-                                        Height="2"
-                                        Margin="0,-2,0,0"
+                                        Height="1"
+                                        Margin="0,-1,0,0"
                                         HorizontalAlignment="Left"
                                         Theme:Brush.Background="Theme=ApplicationText{Theme}Theme, HighContrast=HotTrack" />
 
                                 <Border Name="PeakMeter2"
-                                        Height="2"
+                                        Height="1"
                                         Margin="0,1,0,0"
                                         HorizontalAlignment="Left"
                                         Theme:Brush.Background="Theme=ApplicationText{Theme}Theme, HighContrast=HotTrack" />
@@ -466,6 +463,7 @@
             </Style>
             <Style x:Key="DeviceTitleTextStyle" TargetType="{x:Type TextBlock}">
                 <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="FontWeight" Value="SemiBold" />
                 <Setter Property="FontSize" Value="{DynamicResource Mutable_LargeWindowTextFontSize}" />
                 <Setter Property="Theme:Brush.Foreground" Value="Theme=Text, HighContrast=ControlText" />
             </Style>

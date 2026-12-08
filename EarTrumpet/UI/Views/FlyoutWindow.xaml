@@ -10,6 +10,7 @@
         xmlns:vm="clr-namespace:EarTrumpet.UI.ViewModels"
         Title="EarTrumpet"
         Width="{StaticResource WindowAndItemSize}"
+        FontFamily="Segoe UI Variable Text, Segoe UI"
         Theme:Brush.Foreground="Text"
         Theme:Options.Scope="Flyout"
         Theme:Options.Source="System"
