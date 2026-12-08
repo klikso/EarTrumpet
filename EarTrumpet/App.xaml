@@ -220,7 +220,7 @@
             </Style>
             <Style x:Key="CaptionButtonStyle" TargetType="Button">
                 <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True" />
-                <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+                <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets" />
                 <Setter Property="FontSize" Value="10" />
                 <Setter Property="FontWeight" Value="ExtraLight" />
                 <Setter Property="FocusVisualStyle" Value="{x:Null}" />
@@ -436,7 +436,7 @@
             <Style x:Key="GlyphTextBlockStyle" TargetType="{x:Type TextBlock}">
                 <Setter Property="HorizontalAlignment" Value="Center" />
                 <Setter Property="VerticalAlignment" Value="Center" />
-                <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+                <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets" />
                 <Setter Property="Theme:Brush.Foreground" Value="Light=ApplicationTextLightTheme, Dark=ApplicationTextDarkTheme" />
             </Style>
             <Style x:Key="TextBlockStyle" TargetType="{x:Type TextBlock}">
@@ -660,7 +660,7 @@
                                             BorderThickness="1">
                                         <TextBlock x:Name="CheckMark"
                                                    Theme:Brush.Foreground="Theme={Theme}BaseMedium, HighContrast=ControlText"
-                                                   FontFamily="Segoe MDL2 Assets"
+                                                   FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
                                                    SnapsToDevicePixels="False"
                                                    Text="{TemplateBinding Tag}"
                                                    Visibility="Hidden" />
@@ -679,7 +679,7 @@
                                             Visibility="Collapsed">
                                         <TextBlock x:Name="GlyphText"
                                                    Theme:Brush.Foreground="Theme={Theme}BaseMedium, HighContrast=ControlText"
-                                                   FontFamily="Segoe MDL2 Assets"
+                                                   FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
                                                    SnapsToDevicePixels="False"
                                                    Text="&#xE0E3;" />
                                     </Border>
@@ -753,28 +753,29 @@
 
             <!--  SettingsUX styles & templates  -->
             <Style x:Key="HeadingText" TargetType="TextBlock">
-                <Setter Property="FontSize" Value="20" />
-                <Setter Property="Margin" Value="12,24,12,12" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Margin" Value="0,24,0,8" />
             </Style>
             <Style x:Key="BodyText" TargetType="TextBlock">
-                <Setter Property="FontSize" Value="16" />
-                <Setter Property="Margin" Value="12,6" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Margin" Value="0,6" />
                 <Setter Property="TextWrapping" Value="Wrap" />
                 <Setter Property="VerticalAlignment" Value="Center" />
             </Style>
             <Style x:Key="BodySubText" TargetType="TextBlock">
-                <Setter Property="FontSize" Value="16" />
+                <Setter Property="FontSize" Value="12" />
                 <Setter Property="TextWrapping" Value="Wrap" />
                 <Setter Property="VerticalAlignment" Value="Center" />
-                <Setter Property="Margin" Value="12,6" />
+                <Setter Property="Margin" Value="0,6" />
                 <Setter Property="Theme:Brush.Foreground" Value="GrayText" />
             </Style>
             <Style TargetType="Button">
                 <Setter Property="HorizontalAlignment" Value="Left" />
-                <Setter Property="BorderThickness" Value="2" />
-                <Setter Property="FontSize" Value="15" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="FontSize" Value="14" />
                 <Setter Property="Padding" Value="14,0" />
-                <Setter Property="Margin" Value="12" />
+                <Setter Property="Margin" Value="0,8" />
                 <Setter Property="Height" Value="32" />
                 <Setter Property="MinWidth" Value="90" />
                 <Setter Property="FocusVisualStyle" Value="{StaticResource LargeWindows10FocusVisualStyle}" />
@@ -784,10 +785,13 @@
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="Button">
-                            <Border Background="{TemplateBinding Background}" BorderThickness="0">
+                            <Border Background="{TemplateBinding Background}"
+                                    BorderThickness="0"
+                                    CornerRadius="4">
                                 <Border Padding="{TemplateBinding Padding}"
                                         Theme:Brush.BorderBrush="{TemplateBinding Theme:Brush.BorderBrush}"
-                                        BorderThickness="{TemplateBinding BorderThickness}">
+                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                        CornerRadius="4">
                                     <TextBlock HorizontalAlignment="Center"
                                                VerticalAlignment="Center"
                                                FontFamily="{TemplateBinding FontFamily}"
@@ -814,75 +818,83 @@
                     </Trigger>
                 </Style.Triggers>
             </Style>
+            <!--  Fork addition: Windows 11 settings card with a Fluent toggle switch on the right.  -->
             <Style TargetType="{x:Type CheckBox}">
                 <Setter Property="Theme:Brush.Foreground" Value="Text" />
-                <Setter Property="FontSize" Value="15" />
-                <Setter Property="Padding" Value="8,0,0,0" />
-                <Setter Property="Margin" Value="12" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Margin" Value="0,0,0,4" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
                 <Setter Property="FocusVisualStyle" Value="{StaticResource LargeWindows10FocusVisualStyle}" />
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type CheckBox}">
-                            <Grid x:Name="templateRoot"
-                                  Background="Transparent"
-                                  SnapsToDevicePixels="True">
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                </Grid.RowDefinitions>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
-                                <TextBlock Name="ContentTextBlock"
-                                           Grid.ColumnSpan="2"
-                                           Margin="0"
-                                           Style="{StaticResource BodyText}"
-                                           Text="{TemplateBinding Content}" />
-                                <Grid Grid.Row="1">
+                            <Border x:Name="Card"
+                                    MinHeight="52"
+                                    Padding="16,8"
+                                    Theme:Brush.Background="Light=#B3FFFFFF, Dark=#0DFFFFFF, HighContrast=Window"
+                                    Theme:Brush.BorderBrush="Light=#0F000000, Dark=#19000000, HighContrast=WindowText"
+                                    BorderThickness="1"
+                                    CornerRadius="4"
+                                    SnapsToDevicePixels="True">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Name="ContentTextBlock"
+                                               Margin="0,0,16,0"
+                                               VerticalAlignment="Center"
+                                               FontSize="14"
+                                               Text="{TemplateBinding Content}"
+                                               TextWrapping="Wrap" />
+                                    <TextBlock x:Name="OnOffText"
+                                               Grid.Column="1"
+                                               Margin="0,0,12,0"
+                                               VerticalAlignment="Center"
+                                               FontSize="14"
+                                               Text="{x:Static resx:Resources.ToggleSwitchOffText}" />
                                     <Grid x:Name="checkBoxBorder"
-                                          Width="44"
+                                          Grid.Column="2"
+                                          Width="40"
                                           Height="20"
-                                          HorizontalAlignment="Left"
                                           VerticalAlignment="Center">
                                         <Rectangle x:Name="OuterBorder"
-                                                   Width="44"
-                                                   Height="20"
-                                                   Theme:Brush.Fill="Theme=Background"
-                                                   Theme:Brush.Stroke="Text"
+                                                   Theme:Brush.Fill="Light=#05000000, Dark=#08FFFFFF, HighContrast=Window"
+                                                   Theme:Brush.Stroke="Light=#9E000000, Dark=#9AFFFFFF, HighContrast=WindowText"
                                                    RadiusX="10"
                                                    RadiusY="10"
-                                                   StrokeThickness="2" />
+                                                   StrokeThickness="1" />
                                         <Grid x:Name="SwitchKnob"
                                               Width="20"
                                               Height="20"
                                               HorizontalAlignment="Left">
                                             <Ellipse x:Name="SwitchKnobEllipse"
-                                                     Width="10"
-                                                     Height="10"
-                                                     Theme:Brush.Fill="Text" />
+                                                     Width="12"
+                                                     Height="12"
+                                                     Theme:Brush.Fill="Light=#9E000000, Dark=#CDFFFFFF, HighContrast=WindowText" />
                                         </Grid>
                                     </Grid>
                                 </Grid>
-                                <Border Grid.Row="1" Grid.Column="1">
-                                    <TextBlock x:Name="OnOffText"
-                                               Margin="12"
-                                               HorizontalAlignment="Left"
-                                               VerticalAlignment="Center"
-                                               Style="{DynamicResource BodyText}"
-                                               Text="{x:Static resx:Resources.ToggleSwitchOffText}" />
-                                </Border>
-                            </Grid>
+                            </Border>
                             <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Card" Property="Theme:Brush.Background" Value="Light=#80F9F9F9, Dark=#15FFFFFF, HighContrast=Window" />
+                                    <Setter TargetName="SwitchKnobEllipse" Property="Width" Value="14" />
+                                    <Setter TargetName="SwitchKnobEllipse" Property="Height" Value="14" />
+                                </Trigger>
                                 <Trigger Property="IsChecked" Value="True">
                                     <Setter TargetName="SwitchKnob" Property="HorizontalAlignment" Value="Right" />
-                                    <Setter TargetName="SwitchKnobEllipse" Property="Theme:Brush.Fill" Value="Dark=Text, Light=Background" />
-                                    <Setter TargetName="OuterBorder" Property="Theme:Brush.Fill" Value="SystemAccent" />
-                                    <Setter TargetName="OuterBorder" Property="Theme:Brush.Stroke" Value="SystemAccent" />
+                                    <Setter TargetName="SwitchKnobEllipse" Property="Theme:Brush.Fill" Value="Light=#FFFFFFFF, Dark=#FF000000, HighContrast=HighlightText" />
+                                    <Setter TargetName="OuterBorder" Property="Theme:Brush.Fill" Value="Theme=SystemAccent, HighContrast=Highlight" />
+                                    <Setter TargetName="OuterBorder" Property="Theme:Brush.Stroke" Value="Theme=SystemAccent, HighContrast=Highlight" />
                                     <Setter TargetName="OnOffText" Property="Text" Value="{x:Static resx:Resources.ToggleSwitchOnText}" />
                                 </Trigger>
                                 <Trigger Property="Content" Value="{x:Null}">
                                     <Setter TargetName="ContentTextBlock" Property="Visibility" Value="Collapsed" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="Card" Property="Opacity" Value="0.5" />
                                 </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
@@ -915,7 +927,7 @@
                                         Theme:Brush.BorderBrush="Theme={Theme}BaseMediumHigh, HighContrast=Highlight"
                                         BorderThickness="2">
                                     <TextBlock x:Name="optionMark"
-                                               FontFamily="Segoe MDL2 Assets"
+                                               FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
                                                FontSize="16"
                                                Foreground="White"
                                                Opacity="0"
@@ -1031,9 +1043,9 @@
                 </Setter>
             </Style>
             <Style x:Key="HyperlinkBlock" TargetType="TextBlock">
-                <Setter Property="FontSize" Value="15" />
+                <Setter Property="FontSize" Value="14" />
                 <Setter Property="TextWrapping" Value="Wrap" />
-                <Setter Property="Margin" Value="12,12,12,6" />
+                <Setter Property="Margin" Value="0,12,0,0" />
             </Style>
             <Style TargetType="{x:Type Hyperlink}">
                 <Style.Triggers>
@@ -1047,17 +1059,17 @@
                 <Setter Property="FocusVisualStyle" Value="{StaticResource LargeWindows10FocusVisualStyle}" />
             </Style>
             <Style TargetType="{x:Type TextBox}">
-                <Setter Property="Theme:Brush.Background" Value="Light=LightChromeWhite/0.4, Dark=DarkChromeBlackMediumLow" />
-                <Setter Property="Theme:Brush.BorderBrush" Value="Light=LightChromeBlackMediumLow, Dark=DarkChromeHigh, HighContrast=ControlText" />
+                <Setter Property="Theme:Brush.Background" Value="Light=#B3FFFFFF, Dark=#0FFFFFFF, HighContrast=Window" />
+                <Setter Property="Theme:Brush.BorderBrush" Value="Light=#29000000, Dark=#1FFFFFFF, HighContrast=ControlText" />
                 <Setter Property="Theme:Brush.Foreground" Value="Light=Text, Dark=Text" />
                 <Setter Property="Theme:Brush.SelectionBrush" Value="SystemAccent" />
                 <Setter Property="Theme:Brush.CaretBrush" Value="ApplicationTextLightTheme" />
-                <Setter Property="BorderThickness" Value="2" />
-                <Setter Property="FontSize" Value="15" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="FontSize" Value="14" />
                 <Setter Property="Padding" Value="4" />
-                <Setter Property="MinWidth" Value="140" />
+                <Setter Property="MinWidth" Value="160" />
                 <Setter Property="MinHeight" Value="32" />
-                <Setter Property="Margin" Value="12" />
+                <Setter Property="Margin" Value="0,4" />
                 <Setter Property="KeyboardNavigation.TabNavigation" Value="None" />
                 <Setter Property="HorizontalContentAlignment" Value="Left" />
                 <Setter Property="FocusVisualStyle" Value="{x:Null}" />
@@ -1071,6 +1083,7 @@
                                     Theme:Brush.Background="{TemplateBinding Theme:Brush.Background}"
                                     Theme:Brush.BorderBrush="{TemplateBinding Theme:Brush.BorderBrush}"
                                     BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="4"
                                     SnapsToDevicePixels="True">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
@@ -1986,7 +1999,7 @@
                                                 <Border Background="{TemplateBinding Background}">
                                                     <TextBlock HorizontalAlignment="Center"
                                                                VerticalAlignment="Center"
-                                                               FontFamily="Segoe MDL2 Assets"
+                                                               FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
                                                                FontSize="{Binding GlyphFontSize}"
                                                                Foreground="{TemplateBinding Foreground}"
                                                                Text="{Binding Glyph}" />

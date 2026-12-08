@@ -6,6 +6,7 @@ This is a fork of [EarTrumpet](https://github.com/File-New-Project/EarTrumpet). 
 - **App names**: each app's name sits above its volume slider. This can be turned off.
 - **No System Sounds clutter**: the System Sounds slider is hidden by default. This can be turned off.
 - **Windows 11 look**: neutral acrylic background with no accent-colour bands, round Fluent slider thumbs on thin rounded tracks, smaller type and Segoe UI Variable.
+- **Windows 11 Settings**: settings sit on rounded cards with the switch on the right. The navigation uses rounded pills with a short accent bar. Text boxes and buttons are rounded, icons use Segoe Fluent Icons, and the window has one continuous acrylic background.
 
 ## Build
 

@@ -11,8 +11,9 @@
         xmlns:vm="clr-namespace:EarTrumpet.UI.ViewModels"
         Name="WindowRoot"
         Title="{Binding Title}"
-        Width="800"
-        Height="600"
+        Width="1000"
+        Height="680"
+        FontFamily="Segoe UI Variable Text, Segoe UI"
         MinWidth="770"
         MinHeight="320"
         Theme:AcrylicBrush.Background="AcrylicColor_Settings"
@@ -169,44 +170,37 @@
                 <ItemsControl IsTabStop="False" ItemsSource="{Binding Devices}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <CheckBox HorizontalAlignment="Left"
-                                      Content="{Binding Name}"
+                            <CheckBox                                       Content="{Binding Name}"
                                       IsChecked="{Binding IsShown, Mode=TwoWay}" />
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
                 <TextBlock Margin="0,4,0,16"
                            Style="{StaticResource BodySubText}"
-                           Text="Your default device is always shown, even if it is unticked." />
-                <CheckBox HorizontalAlignment="Left"
-                          Content="Show app names above app sliders"
+                           Text="Your default device is always shown, even if it is switched off." />
+                <CheckBox                           Content="Show app names above app sliders"
                           IsChecked="{Binding ShowAppNames, Mode=TwoWay}" />
-                <CheckBox HorizontalAlignment="Left"
-                          Content="Hide the System Sounds slider"
+                <CheckBox                           Content="Hide the System Sounds slider"
                           IsChecked="{Binding HideSystemSounds, Mode=TwoWay}" />
             </StackPanel>
         </DataTemplate>
         <DataTemplate DataType="{x:Type vm:EarTrumpetMouseSettingsPageViewModel}">
             <StackPanel Orientation="Vertical">
-                <CheckBox HorizontalAlignment="Left"
-                          Content="{x:Static resx:Resources.SettingsUseScrollWheelInTray}"
+                <CheckBox                           Content="{x:Static resx:Resources.SettingsUseScrollWheelInTray}"
                           IsChecked="{Binding UseScrollWheelInTray, Mode=TwoWay}" />
-                <CheckBox HorizontalAlignment="Left"
-                          Content="{x:Static resx:Resources.SettingsUseGlobalMouseWheelHook}"
+                <CheckBox                           Content="{x:Static resx:Resources.SettingsUseGlobalMouseWheelHook}"
                           IsChecked="{Binding UseGlobalMouseWheelHook, Mode=TwoWay}" />
             </StackPanel>
         </DataTemplate>
         <DataTemplate DataType="{x:Type vm:EarTrumpetCommunitySettingsPageViewModel}">
             <StackPanel Orientation="Vertical">
-                <CheckBox HorizontalAlignment="Left"
-                          Content="{x:Static resx:Resources.SettingsUseLogarithmicVolume}"
+                <CheckBox                           Content="{x:Static resx:Resources.SettingsUseLogarithmicVolume}"
                           IsChecked="{Binding UseLogarithmicVolume, Mode=TwoWay}" />
             </StackPanel>
         </DataTemplate>
         <DataTemplate DataType="{x:Type vm:EarTrumpetLegacySettingsPageViewModel}">
             <StackPanel Orientation="Vertical">
-                <CheckBox HorizontalAlignment="Left"
-                          Content="{x:Static resx:Resources.SettingsUseLegacyEarTrumpetIcon}"
+                <CheckBox                           Content="{x:Static resx:Resources.SettingsUseLegacyEarTrumpetIcon}"
                           IsChecked="{Binding UseLegacyIcon, Mode=TwoWay}" />
             </StackPanel>
         </DataTemplate>
@@ -234,8 +228,7 @@
                         <TextBlock VerticalAlignment="Center"
                                    Style="{StaticResource BodyText}"
                                    Text="© File-New-Project" />
-                        <CheckBox Margin="12,24,12,-6"
-                                  HorizontalAlignment="Left"
+                        <CheckBox Margin="0,24,0,0"
                                   Content="{x:Static resx:Resources.PrivacyCheckboxText}"
                                   IsChecked="{Binding IsTelemetryEnabled, Mode=TwoWay}" />
                         <TextBlock Style="{StaticResource HyperlinkBlock}">
@@ -262,10 +255,11 @@
             </StackPanel>
         </DataTemplate>
         <DataTemplate DataType="{x:Type vm:SettingsPageHeaderViewModel}">
-            <Grid Height="64">
-                <TextBlock Margin="24,0,0,6"
+            <Grid Height="72">
+                <TextBlock Margin="36,0,0,12"
                            VerticalAlignment="Bottom"
-                           FontSize="26"
+                           FontSize="28"
+                           FontWeight="SemiBold"
                            Text="{Binding Title}" />
             </Grid>
         </DataTemplate>
@@ -403,13 +397,15 @@
             <Setter Property="HorizontalContentAlignment" Value="Left" />
             <Setter Property="VerticalContentAlignment" Value="Center" />
             <Setter Property="Background" Value="Transparent" />
-            <Setter Property="Height" Value="48" />
+            <Setter Property="Height" Value="36" />
+            <Setter Property="Margin" Value="8,2" />
             <Setter Property="FocusVisualStyle" Value="{StaticResource Windows10FocusVisualStyle}" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type ListViewItem}">
                         <Border x:Name="Bd"
-                                Background="{TemplateBinding Background}"
+                                Theme:Brush.Background="Transparent"
+                                CornerRadius="4"
                                 SnapsToDevicePixels="true">
                             <ContentPresenter Margin="0"
                                               HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -421,8 +417,11 @@
                                 <MultiTrigger.Conditions>
                                     <Condition Property="IsMouseOver" Value="True" />
                                 </MultiTrigger.Conditions>
-                                <Setter TargetName="Bd" Property="Theme:Brush.Background" Value="Theme={Theme}ListLow, HighContrast=Highlight" />
+                                <Setter TargetName="Bd" Property="Theme:Brush.Background" Value="Light=#0A000000, Dark=#0FFFFFFF, HighContrast=Highlight" />
                             </MultiTrigger>
+                            <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                <Setter TargetName="Bd" Property="Theme:Brush.Background" Value="Light=#0A000000, Dark=#0FFFFFFF, HighContrast=Highlight" />
+                            </DataTrigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
@@ -454,16 +453,19 @@
             <Setter Property="HorizontalContentAlignment" Value="Stretch" />
             <Setter Property="VerticalContentAlignment" Value="Stretch" />
             <Setter Property="Height" Value="86" />
-            <Setter Property="Width" Value="250" />
-            <Setter Property="Margin" Value="12" />
-            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Width" Value="280" />
+            <Setter Property="Margin" Value="6" />
+            <Setter Property="Theme:Brush.Background" Value="Light=#B3FFFFFF, Dark=#0DFFFFFF, HighContrast=Window" />
+            <Setter Property="Theme:Brush.BorderBrush" Value="Light=#0F000000, Dark=#19000000, HighContrast=WindowText" />
             <Setter Property="FocusVisualStyle" Value="{StaticResource Windows10FocusVisualStyle}" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type ListViewItem}">
                         <Border x:Name="Bd"
                                 Background="{TemplateBinding Background}"
-                                BorderThickness="2"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="4"
                                 SnapsToDevicePixels="true">
 
                             <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -476,7 +478,7 @@
                                 <MultiTrigger.Conditions>
                                     <Condition Property="IsMouseOver" Value="True" />
                                 </MultiTrigger.Conditions>
-                                <Setter TargetName="Bd" Property="Theme:Brush.BorderBrush" Value="Light=LightBaseMediumLow/0.12, Dark=DarkBaseMediumLow/0.12, HighContrast=Highlight" />
+                                <Setter TargetName="Bd" Property="Theme:Brush.Background" Value="Light=#80F9F9F9, Dark=#15FFFFFF, HighContrast=Window" />
                             </MultiTrigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -512,8 +514,10 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <Border Name="AcrylicBackgroundActive" Theme:Brush.Background="AcrylicBackground" />
-            <Border Name="AcrylicBackgroundWhileDragging">
+            <Border Name="AcrylicBackgroundActive"
+                    Grid.ColumnSpan="2"
+                    Theme:Brush.Background="AcrylicBackground" />
+            <Border Name="AcrylicBackgroundWhileDragging" Grid.ColumnSpan="2">
                 <Border.Style>
                     <Style TargetType="{x:Type Border}">
                         <Setter Property="Theme:Brush.Background" Value="AcrylicBackgroundFallback" />
@@ -618,7 +622,7 @@
                     </Style>
                 </Border.Style>
             </Border>
-            <Border Theme:Brush.Background="Background">
+            <Border Theme:Brush.Background="Transparent">
                 <Border.Style>
                     <Style TargetType="Border">
                         <Style.Triggers>
@@ -630,7 +634,6 @@
                     </Style>
                 </Border.Style>
             </Border>
-            <Border Grid.Column="1" Theme:Brush.Background="Background" />
         </Grid>
         <DockPanel LastChildFill="True">
             <!--  TitleBar  -->
@@ -851,13 +854,14 @@
                                 <DataTemplate>
                                     <Grid>
                                         <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="4" />
-                                            <ColumnDefinition Width="30" />
+                                            <ColumnDefinition Width="3" />
+                                            <ColumnDefinition Width="36" />
                                             <ColumnDefinition Width="*" />
                                         </Grid.ColumnDefinitions>
                                         <Border x:Name="selectedIndicator"
-                                                Width="4"
-                                                Height="24">
+                                                Width="3"
+                                                Height="16"
+                                                CornerRadius="1.5">
                                             <Border.Style>
                                                 <Style TargetType="Border">
                                                     <Setter Property="Theme:Brush.Background" Value="Transparent" />
@@ -885,7 +889,7 @@
                                         </TextBlock>
                                         <TextBlock Grid.Column="2"
                                                    Margin="4,0,12,0"
-                                                   FontSize="15"
+                                                   FontSize="14"
                                                    Text="{Binding Title}">
                                             <TextBlock.Style>
                                                 <Style TargetType="TextBlock">
@@ -945,7 +949,7 @@
                                           b:ScrollViewerEx.ScrollToTopOnChanged="{Binding Selected.Selected}"
                                           HorizontalScrollBarVisibility="Disabled"
                                           VerticalScrollBarVisibility="Auto">
-                                <ContentControl Margin="12,0,0,0"
+                                <ContentControl Margin="36,0,36,24"
                                                 Content="{Binding Selected.Selected}"
                                                 FocusVisualStyle="{x:Null}"
                                                 Focusable="False"
